@@ -1,52 +1,375 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portofolio | Chandra Wiguna Pramudiptha</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --text-gray: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: rgba(15, 23, 42, 0.95);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section (Biodata) */
+        header {
+            padding: 150px 20px 80px 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Space Foto Profil */
+        .profile-img-container {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--secondary-color);
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Jika foto belum ada, text ini akan muncul */
+        .profile-placeholder {
+            color: var(--dark-color);
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #93c5fd;
+            max-width: 600px;
+            margin: 0 auto 15px auto;
+        }
+
+        .origin-tag {
+            background-color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        /* Section General Style */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Grid Keahlian */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--secondary-color);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .skill-card ul {
+            list-style-position: inside;
+            color: var(--text-gray);
+        }
+
+        .skill-card li {
+            margin-bottom: 5px;
+        }
+
+        /* Grid Project */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-info {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .project-info p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Menyederhanakan untuk mobile */
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div class="foto-profil">
-        <img src="WhatsApp Image 2026-06-14 at 08.57.14.jpeg" alt="Foto Profil Chandra" style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover;">
-    </div>
-    <h1>Chandra Wiguna Pramudiptha</h1>
-    <p>Mahasiswa Sistem Komputer - Universitas Pamulang</p>
-    </body>
-</html>
-<body>
+
     <nav>
-        <div class="logo">Chandra WP</div>
-        <ul>
-            <li><a href="#beranda">Beranda</a></li>
-            <li><a href="#pendidikan">Pendidikan</a></li>
-            <li><a href="#keahlian">Keahlian</a></li>
-        </ul>
+        <div class="nav-container">
+            <div class="logo">Selamat Datang Di Portofolio saya</div>
+            <ul class="nav-links">
+                <li><a href="#biodata">Biodata</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#project">Project IoT</a></li>
+            </ul>
+        </div>
     </nav>
 
-    <section id="beranda">
-        <img src="profil.jpg" alt="Chandra Wiguna Pramudiptha" class="foto-profil">
-        <h1>Chandra Wiguna Pramudiptha</h1>
-        <p>Mahasiswa Sistem Komputer | Universitas Pamulang</p>
-    </section>
-
-    <section id="pendidikan">
-        <h2>Riwayat Pendidikan</h2>
-        <ul>
-            <li><strong>MTs El-Karim</strong>, Lebak Banten</li>
-            <li><strong>MA El-Karim</strong>, Lebak Banten</li>
-            <li><strong>Universitas Pamulang</strong>, S1 Sistem Komputer</li>
-        </ul>
-    </section>
+    <header id="biodata">
+        <div class="header-container">
+            <div class="profile-img-container">
+                <img src="foto-profil.saya.jpeg" alt="Foto Chandra Wiguna" onerror="this.style.display='none'; document.getElementById('placeholder').style.display='block';">
+                <div id="placeholder" class="profile-placeholder" style="display:none;">Ganti dengan Foto Anda (foto-chandra.jpg)</div>
+            </div>
+            
+            <h1>Chandra Wiguna Pramudiptha</h1>
+            <p>Mahasiswa Aktif Sistem Komputer Universitas Pamulang</p>
+            <span class="origin-tag">tentang saya</span>
+            <span class="origin-tag">Saya Chandra Wiguna Pramudiptha, mahasiswa Sistem Komputer Universitas Pamulang (Kampus Serang) asal Pandeglang yang menguasai pengoperasian komputer, Microsoft Office, serta pemrograman Arduino dan IoT (seperti lampu otomatis), sekaligus fasih berkomunikasi dalam Bahasa Indonesia dan Bahasa Arab</span>
+        </div>
+    </header>
 
     <section id="keahlian">
-        <h2>Keahlian</h2>
-        <div class="skill-grid">
-            <span>Komunikasi Efektif</span>
-            <span>Bahasa Asing</span>
-            <span>Operasi Komputer</span>
-            <span>Problem Solving</span>
-            <span>Kerjasama Tim</span>
+        <h2 class="section-title">Keahlian Saya</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>🗣️ Bahasa</h3>
+                <ul>
+                    <li>Bahasa Indonesia (Fasih/Native)</li>
+                    <li>Bahasa Arab (Fasih)</li>
+                    <li>Bahasa Sunda (Fasih)</li>
+                    <li>Bahasa Jawa (Native)</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>💻 Komputer & Software</h3>
+                <ul>
+                    <li>Pengoperasian Komputer dasar & lanjut</li>
+                    <li>Microsoft Office (Word, Excel, PowerPoint)</li>
+                    <li>Mampu mengoprasikan software berbasis vs code, html, jss, dll</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h3>⚙️ Perangkat Keras & IoT</h3>
+                <ul>
+                    <li>Pemrograman Arduino</li>
+                    <li>Sistem Kontrol Lampu Otomatis</li>
+                    <li>Pengembangan Alat berbasis IoT</li>
+                    <li>mampu memperbaiki kerusakan pada instalasi listrik</li>
+                </ul>
+            </div>
         </div>
     </section>
+
+    <section id="project">
+        <h2 class="section-title">Project Yang Pernah Dibuat</h2>
+        <div class="project-grid">
+            
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Sistem IoT (Internet of Things)</h3>
+                    <p>Merancang dan mengintegrasikan perangkat keras dengan jaringan internet untuk monitoring dan kontrol data secara real-time nirkabel.</p>
+                    <span class="tag">IoT</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Lampu Otomatis</h3>
+                    <p>Membuat sistem lampu pintar yang dapat hidup atau mati sendiri berdasarkan sensor cahaya (LDR) maupun sensor gerak untuk efisiensi energi.</p>
+                    <span class="tag">Automation</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Mikrokontroler Arduino</h3>
+                    <p>Mengembangkan berbagai macam proyek solusi embedded system menggunakan board Arduino dan sensor-sensor elektronik.</p>
+                    <span class="tag">Arduino</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; <span id="tahun"></span> Chandra Wiguna Pramudiptha. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Mengisi tahun otomatis di bagian footer
+        document.getElementById('tahun').textContent = new Date().getFullYear();
+
+        // Efek interaktif sederhana: Efek memunculkan shadow saat halaman di-scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.backgroundColor = 'rgba(15, 23, 42, 0.98)';
+                nav.style.padding = '5px 0';
+            } else {
+                nav.style.backgroundColor = 'rgba(15, 23, 42, 0.95)';
+                nav.style.padding = '0';
+            }
+        });
+    </script>
 </body>
 </html>
